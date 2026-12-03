@@ -1,83 +1,51 @@
 # WinVM
 
-**1.6.0** · Windows 上的 Hyper-V 虚拟机管理器：创建、启动、连接，并从官方源下载 ISO 安装系统。
+**English** · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
 
-## 功能特性
+A Hyper-V virtual machine manager for Windows: create, start, connect, and download official ISOs.
 
-- 向导式创建 Generation 2 虚拟机（Windows 11 可启用 TPM + Secure Boot）。
-- 解析并下载官方 ISO（Linux 校验和目录；Windows 优先 zh-CN），支持进度、暂停、断点续传与校验。
-- 连接方式：vmconnect / Enhanced Session、来宾 RDP、SSH；可复制连接信息。
-- 「基础环境」向导：RDP / OpenSSH、主机名、时区、本地用户脚本（密码只写入本机脚本目录，不写日志）。
-- 命令行：`WinVM.exe --list-ready`、`--connect-info` 输出 JSON，便于同机发现。
+WinVM is a Hyper-V manager for Windows. Version **1.6.0** is stated in the existing README. This repository does not include installers. You need Windows with Hyper-V enabled. This project is licensed under the MIT license. See the [LICENSE](LICENSE) file for details.
 
-## 技术栈
+## Screenshots
 
-- C# / .NET 8（`net8.0`）
-- Hyper-V
-- 项目：`WinVM.csproj`
+![WinVM Hyper-V manager: virtual machine list and details](docs/screenshots/01-main.png)
 
-## 从源码运行
-
-源码在仓库根目录。本仓库不包含安装包。需要 Windows，并已启用 Hyper-V。
-
-```bash
-dotnet build WinVM.csproj -c Release
-dotnet run --project WinVM.csproj
-```
-说明见 `README.zh-CN.md`。
-
-## 文档
-
-- [中文说明](README.zh-CN.md)
-
-## 贡献
-
-欢迎通过 Issue 和 Pull Request 参与，详见 [CONTRIBUTING.md](CONTRIBUTING.md)。安全问题请按 [SECURITY.md](SECURITY.md) 私下报告。参与时请遵守 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)。
-
-## 许可证
-
-本仓库尚未附带 LICENSE 文件，许可证未指定。
-
----
-
-## English
-
-# WinVM
-
-**1.6.0** · A Hyper-V virtual machine manager for Windows: create, start, and connect VMs, and download official ISOs to install operating systems.
+*WinVM Hyper-V manager: virtual machine list and details*
 
 ## Features
 
-- Wizard for Generation 2 VMs (Windows 11 can enable TPM + Secure Boot).
-- Resolves and downloads official ISOs (Linux checksum directories; Windows prefers zh-CN), with progress, pause, resume, and verification.
+- Wizard for creating Generation 2 virtual machines (TPM + Secure Boot can be enabled for Windows 11).
+- Parse and download official ISOs (Linux checksum directories; Windows prefers zh-CN), with progress, pause, resume, and verification.
 - Connect via vmconnect / Enhanced Session, guest RDP, or SSH; connection info can be copied.
-- A “baseline environment” wizard for RDP / OpenSSH, hostname, timezone, and local-user scripts (passwords are written only to local script folders, not logs).
-- CLI: `WinVM.exe --list-ready` and `--connect-info` emit JSON for same-machine discovery.
+- A “base environment” wizard for RDP / OpenSSH, hostname, time zone, and local user scripts (passwords are written only to the local script directory, not to logs).
+- Command line: `WinVM.exe --list-ready` and `--connect-info` output JSON for same-machine discovery.
 
-## Tech stack
+## Requirements
 
-- C# / .NET 8（`net8.0`）
-- Hyper-V
-- 项目：`WinVM.csproj`
+Windows with Hyper-V enabled. The project is C# / .NET 8 (`net8.0`), `WinVM.csproj`.
 
-## Getting started
+## Installation
 
-Source is at the repository root. This repository does not include installers. Windows with Hyper-V enabled is required.
+Source is at the repository root. This repository does not include installers.
 
 ```bash
 dotnet build WinVM.csproj -c Release
 dotnet run --project WinVM.csproj
 ```
-See `README.zh-CN.md`.
 
-## Documentation
+## Tech stack
 
-- [中文说明](README.zh-CN.md)
+- C# / .NET 8
+- Hyper-V
 
 ## Contributing
 
-Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report vulnerabilities privately via [SECURITY.md](SECURITY.md). This project follows [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+Issues and pull requests are welcome. See [CONTRIBUTING.md](CONTRIBUTING.md). Please report security issues privately as described in [SECURITY.md](SECURITY.md), and follow [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) when participating.
+
+## Security
+
+Please report vulnerabilities privately via [GitHub Security Advisories](https://github.com/gatesenman/winvm/security/advisories/new). Do not open public issues for security reports. See [SECURITY.md](SECURITY.md).
 
 ## License
 
-No LICENSE file is included in this repository; the license is unspecified.
+This project is licensed under the MIT license. See the [LICENSE](LICENSE) file for details.

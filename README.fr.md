@@ -1,0 +1,47 @@
+# WinVM
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · **Français** · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
+
+Un gestionnaire de machines virtuelles Hyper-V pour Windows : créer, démarrer, se connecter et télécharger des ISO officielles.
+
+WinVM est un gestionnaire Hyper-V pour Windows. La version **1.6.0** est indiquée dans le README existant. Ce dépôt ne contient pas d'installeurs. Vous avez besoin de Windows avec Hyper-V activé. Aucun fichier LICENSE n'était présent à la rédaction de ce document, donc la licence n'est pas spécifiée.
+
+## Captures d'écran
+
+![Gestionnaire WinVM Hyper-V : liste et détails des machines virtuelles](docs/screenshots/01-main.png)
+
+*Gestionnaire WinVM Hyper-V : liste et détails des machines virtuelles*
+
+## Fonctionnalités
+
+- Assistant pour créer des machines virtuelles de génération 2 (TPM + Démarrage sécurisé peuvent être activés pour Windows 11).
+- Analyser et télécharger des ISO officielles (répertoires de sommes de contrôle Linux ; Windows préfère zh-CN), avec progression, pause, reprise et vérification.
+- Connectez-vous via vmconnect / Session améliorée, RDP invité ou SSH ; les informations de connexion peuvent être copiées.
+- Un assistant « environnement de base » pour RDP / OpenSSH, le nom d'hôte, le fuseau horaire et les scripts utilisateur locaux (les mots de passe ne sont écrits que dans le répertoire local des scripts, pas dans les journaux).
+- Ligne de commande : `WinVM.exe --list-ready` et `--connect-info` produisent du JSON pour la découverte sur la même machine.
+
+## Prérequis
+
+Windows avec Hyper-V activé. Le projet est C# / .NET 8 (`net8.0`), `WinVM.csproj`.
+
+## Installation
+
+Les sources sont à la racine du dépôt. Ce dépôt ne contient pas d'installeurs.
+
+```bash
+dotnet build WinVM.csproj -c Release
+dotnet run --project WinVM.csproj
+```
+
+## Pile technique
+
+- C# / .NET 8
+- Hyper-V
+
+## Contribution
+
+Les issues et les pull requests sont les bienvenues. Voir [CONTRIBUTING.md](CONTRIBUTING.md). Si [SECURITY.md](SECURITY.md) existe, signalez les problèmes de sécurité en privé selon ce document, et respectez [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) lorsque vous participez.
+
+## Licence
+
+Ce dépôt n'inclut pas de fichier LICENSE ; la licence n'est donc pas spécifiée.
