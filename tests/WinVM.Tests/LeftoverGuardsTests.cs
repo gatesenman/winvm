@@ -15,4 +15,13 @@ public class LeftoverGuardsTests
         Assert.Equal(VmState.Paused, VmParser.ParseState(" Paused "));
         Assert.Equal(VmState.Unknown, VmParser.ParseState("  "));
     }
+
+    [Fact]
+    public void ParseVmList_OutOfRangeDotNetDateDoesNotThrow()
+    {
+        var list = VmParser.ParseVmList("""{"Name":"Solo","State":"Off","CreationTime":"/Date(9999999999999999)/"}""");
+        Assert.Single(list);
+        Assert.Equal("Solo", list[0].Name);
+        Assert.Null(list[0].CreationTime);
+    }
 }

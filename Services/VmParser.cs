@@ -79,7 +79,10 @@ public static class VmParser
         {
             var num = new string(s.Skip(6).TakeWhile(c => char.IsDigit(c) || c == '-').ToArray());
             if (long.TryParse(num, out var ms))
-                return DateTimeOffset.FromUnixTimeMilliseconds(ms).LocalDateTime;
+            {
+                try { return DateTimeOffset.FromUnixTimeMilliseconds(ms).LocalDateTime; }
+                catch (ArgumentOutOfRangeException) { return null; }
+            }
         }
         if (DateTimeOffset.TryParse(s, CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out var dto))
             return dto.LocalDateTime;
