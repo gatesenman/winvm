@@ -1,0 +1,47 @@
+# WinVM
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Português** · [Русский](README.ru.md)
+
+Um gestor de máquinas virtuais Hyper-V para Windows: criar, iniciar, ligar e transferir ISO oficiais.
+
+O WinVM é um gestor Hyper-V para Windows. A versão **1.6.0** é indicada no README existente. Este repositório não inclui instaladores. Precisa do Windows com Hyper-V ativado. Não havia um ficheiro LICENSE quando este documento foi escrito, pelo que a licença não está especificada.
+
+## Capturas de ecrã
+
+![Gestor WinVM Hyper-V: lista e detalhes das máquinas virtuais](docs/screenshots/01-main.png)
+
+*Gestor WinVM Hyper-V: lista e detalhes das máquinas virtuais*
+
+## Funcionalidades
+
+- Assistente para criar máquinas virtuais de Geração 2 (TPM + Arranque seguro podem ser ativados para o Windows 11).
+- Analisar e transferir ISO oficiais (diretórios de somas de verificação Linux; o Windows prefere zh-CN), com progresso, pausa, retoma e verificação.
+- Ligue-se através de vmconnect / Sessão melhorada, RDP de convidado ou SSH; as informações de ligação podem ser copiadas.
+- Um assistente de «ambiente de base» para RDP / OpenSSH, nome do anfitrião, fuso horário e scripts de utilizador locais (as palavras-passe são escritas apenas no diretório local de scripts, não nos registos).
+- Linha de comandos: `WinVM.exe --list-ready` e `--connect-info` emitem JSON para a descoberta na mesma máquina.
+
+## Requisitos
+
+Windows com Hyper-V ativado. O projeto é C# / .NET 8 (`net8.0`), `WinVM.csproj`.
+
+## Instalação
+
+O código está na raiz do repositório. Este repositório não inclui instaladores.
+
+```bash
+dotnet build WinVM.csproj -c Release
+dotnet run --project WinVM.csproj
+```
+
+## Stack tecnológica
+
+- C# / .NET 8
+- Hyper-V
+
+## Contribuir
+
+Issues e pull requests são bem-vindos. Consulte [CONTRIBUTING.md](CONTRIBUTING.md). Se existir [SECURITY.md](SECURITY.md), reporte problemas de segurança em privado conforme esse ficheiro, e siga [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) ao participar.
+
+## Licença
+
+Este repositório não inclui um ficheiro LICENSE, pelo que a licença não está especificada.

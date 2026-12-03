@@ -1,0 +1,47 @@
+# WinVM
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · **Español** · [Français](README.fr.md) · [Deutsch](README.de.md) · [Português](README.pt.md) · [Русский](README.ru.md)
+
+Un administrador de máquinas virtuales Hyper-V para Windows: crear, iniciar, conectar y descargar ISO oficiales.
+
+WinVM es un administrador Hyper-V para Windows. La versión **1.6.0** se indica en el README existente. Este repositorio no incluye instaladores. Necesita Windows con Hyper-V habilitado. No había un archivo LICENSE cuando se redactó este documento, así que la licencia no está especificada.
+
+## Capturas de pantalla
+
+![Administrador WinVM Hyper-V: lista y detalles de máquinas virtuales](docs/screenshots/01-main.png)
+
+*Administrador WinVM Hyper-V: lista y detalles de máquinas virtuales*
+
+## Funciones
+
+- Asistente para crear máquinas virtuales de Generación 2 (TPM + Arranque seguro se pueden activar para Windows 11).
+- Analizar y descargar ISO oficiales (directorios de sumas de comprobación de Linux; Windows prefiere zh-CN), con progreso, pausa, reanudación y verificación.
+- Conéctese mediante vmconnect / Sesión mejorada, RDP de invitado o SSH; la información de conexión se puede copiar.
+- Un asistente de «entorno base» para RDP / OpenSSH, nombre de host, zona horaria y scripts de usuario locales (las contraseñas se escriben solo en el directorio local de scripts, no en los registros).
+- Línea de comandos: `WinVM.exe --list-ready` y `--connect-info` emiten JSON para el descubrimiento en la misma máquina.
+
+## Requisitos
+
+Windows con Hyper-V habilitado. El proyecto es C# / .NET 8 (`net8.0`), `WinVM.csproj`.
+
+## Instalación
+
+El código está en la raíz del repositorio. Este repositorio no incluye instaladores.
+
+```bash
+dotnet build WinVM.csproj -c Release
+dotnet run --project WinVM.csproj
+```
+
+## Stack tecnológico
+
+- C# / .NET 8
+- Hyper-V
+
+## Contribuir
+
+Se aceptan incidencias y solicitudes de incorporación. Consulte [CONTRIBUTING.md](CONTRIBUTING.md). Si existe [SECURITY.md](SECURITY.md), informe los problemas de seguridad en privado según ese documento, y siga [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md) al participar.
+
+## Licencia
+
+Este repositorio no incluye un archivo LICENSE, por lo que la licencia no está especificada.

@@ -1,0 +1,47 @@
+# WinVM
+
+[English](README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md) · [Español](README.es.md) · [Français](README.fr.md) · **Deutsch** · [Português](README.pt.md) · [Русский](README.ru.md)
+
+Ein Hyper-V-Verwalter virtueller Maschinen für Windows: erstellen, starten, verbinden und offizielle ISOs herunterladen.
+
+WinVM ist ein Hyper-V-Verwalter für Windows. Version **1.6.0** wird im vorhandenen README genannt. Dieses Repository enthält keine Installer. Sie benötigen Windows mit aktiviertem Hyper-V. Zum Zeitpunkt der Erstellung dieses Dokuments war keine LICENSE-Datei vorhanden, daher ist die Lizenz unbestimmt.
+
+## Screenshots
+
+![WinVM-Hyper-V-Manager: VM-Liste und Details](docs/screenshots/01-main.png)
+
+*WinVM-Hyper-V-Manager: VM-Liste und Details*
+
+## Funktionen
+
+- Assistent zum Erstellen von Generation-2-virtuellen Maschinen (TPM + Sicherer Start können für Windows 11 eingeschaltet werden).
+- Offizielle ISOs auswerten und herunterladen (Linux-Prüfsummenverzeichnisse; Windows bevorzugt zh-CN), mit Fortschritt, Pause, Fortsetzen und Prüfung.
+- Verbinden Sie sich über vmconnect / Erweiterte Sitzung, Gast-RDP oder SSH; Verbindungsinformationen können kopiert werden.
+- Ein Assistent für die „Basisumgebung“ für RDP / OpenSSH, Hostname, Zeitzone und lokale Benutzerskripte (Passwörter werden nur in das lokale Skriptverzeichnis geschrieben, nicht in Protokolle).
+- Befehlszeile: `WinVM.exe --list-ready` und `--connect-info` geben JSON für die Entdeckung auf demselben Rechner aus.
+
+## Voraussetzungen
+
+Windows mit aktiviertem Hyper-V. Das Projekt ist C# / .NET 8 (`net8.0`), `WinVM.csproj`.
+
+## Installation
+
+Der Quellcode liegt im Wurzelverzeichnis des Repositories. Dieses Repository enthält keine Installer.
+
+```bash
+dotnet build WinVM.csproj -c Release
+dotnet run --project WinVM.csproj
+```
+
+## Technik
+
+- C# / .NET 8
+- Hyper-V
+
+## Mitwirken
+
+Issues und Pull Requests sind willkommen. Siehe [CONTRIBUTING.md](CONTRIBUTING.md). Falls [SECURITY.md](SECURITY.md) vorhanden ist, melden Sie Sicherheitsprobleme vertraulich gemäß dieser Datei, und halten Sie sich beim Mitwirken an [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md).
+
+## Lizenz
+
+Dieses Repository enthält keine LICENSE-Datei; die Lizenz ist daher nicht angegeben.
