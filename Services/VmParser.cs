@@ -8,21 +8,24 @@ namespace WinVM.Services;
 /// (PowerShell unwraps one-element arrays), nulls, numbers-as-strings and missing fields.</summary>
 public static class VmParser
 {
-    public static VmState ParseState(string? s) => s switch
+    public static VmState ParseState(string? s)
     {
-        "Off" or "OffCritical" => VmState.Off,
-        "Running" or "RunningCritical" => VmState.Running,
-        "Paused" or "PausedCritical" => VmState.Paused,
-        "Saved" or "SavedCritical" => VmState.Saved,
-        "Starting" or "StartingCritical" => VmState.Starting,
-        "Stopping" or "StoppingCritical" => VmState.Stopping,
-        "Saving" or "SavingCritical" => VmState.Saving,
-        "Pausing" or "PausingCritical" => VmState.Pausing,
-        "Resuming" or "ResumingCritical" => VmState.Resuming,
-        "Reset" or "Resetting" or "ResettingCritical" => VmState.Resetting,
-        null or "" => VmState.Unknown,
-        _ => VmState.Other
-    };
+        if (string.IsNullOrWhiteSpace(s)) return VmState.Unknown;
+        return s.Trim().ToLowerInvariant() switch
+        {
+            "off" or "offcritical" => VmState.Off,
+            "running" or "runningcritical" => VmState.Running,
+            "paused" or "pausedcritical" => VmState.Paused,
+            "saved" or "savedcritical" => VmState.Saved,
+            "starting" or "startingcritical" => VmState.Starting,
+            "stopping" or "stoppingcritical" => VmState.Stopping,
+            "saving" or "savingcritical" => VmState.Saving,
+            "pausing" or "pausingcritical" => VmState.Pausing,
+            "resuming" or "resumingcritical" => VmState.Resuming,
+            "reset" or "resetting" or "resettingcritical" => VmState.Resetting,
+            _ => VmState.Other
+        };
+    }
 
     private static IEnumerable<JsonElement> Items(JsonElement root) =>
         root.ValueKind switch
