@@ -32,4 +32,12 @@ public class LeftoverGuardsTests
         Assert.False(string.IsNullOrWhiteSpace(s));
         Assert.NotEqual("—", s);
     }
+
+    [Fact]
+    public void FormatBytes_ShowsKiBOrBytesBelowOneMiB()
+    {
+        Assert.Equal("512 B", VmInfo.FormatBytes(512));
+        Assert.Equal("512 KiB", VmInfo.FormatBytes(512 * 1024));
+        Assert.Contains("GiB", VmInfo.FormatBytes(4L << 30));
+    }
 }
