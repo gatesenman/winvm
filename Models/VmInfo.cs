@@ -101,6 +101,8 @@ public partial class VmInfo : ObservableObject
     public static string FormatUptime(long seconds)
     {
         if (seconds <= 0) return "—";
+        if (seconds > (long)TimeSpan.MaxValue.TotalSeconds)
+            return $"{seconds / 86_400} 天";
         var t = TimeSpan.FromSeconds(seconds);
         if (t.TotalDays >= 1) return $"{(int)t.TotalDays} 天 {t.Hours} 小时";
         if (t.TotalHours >= 1) return $"{t.Hours} 小时 {t.Minutes} 分";

@@ -24,4 +24,12 @@ public class LeftoverGuardsTests
         Assert.Equal("Solo", list[0].Name);
         Assert.Null(list[0].CreationTime);
     }
+
+    [Fact]
+    public void FormatUptime_HugeValueDoesNotThrow()
+    {
+        var s = VmInfo.FormatUptime(long.MaxValue);
+        Assert.False(string.IsNullOrWhiteSpace(s));
+        Assert.NotEqual("—", s);
+    }
 }
