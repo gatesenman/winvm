@@ -158,7 +158,7 @@ public static class IsoCatalog
     /// PGP armour and comments are ignored.</summary>
     public static Dictionary<string, string> ParseSums(string text)
     {
-        var map = new Dictionary<string, string>(StringComparer.Ordinal);
+        var map = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
         foreach (var raw in text.Replace("\r", "").Split('\n'))
         {
             var line = raw.Trim();

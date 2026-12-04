@@ -95,12 +95,17 @@ public partial class VmInfo : ObservableObject
         if (bytes <= 0) return "—";
         const double GiB = 1024.0 * 1024 * 1024;
         const double MiB = 1024.0 * 1024;
-        return bytes >= GiB ? $"{bytes / GiB:0.##} GiB" : $"{bytes / MiB:0} MiB";
+        const double KiB = 1024.0;
+        if (bytes >= GiB) return $"{bytes / GiB:0.##} GiB";
+        if (bytes >= MiB) return $"{bytes / MiB:0.##} MiB";
+        return bytes >= (long)KiB ? $"{bytes / KiB:0.##} KiB" : $"{bytes} B";
     }
 
     public static string FormatUptime(long seconds)
     {
         if (seconds <= 0) return "—";
+        if (seconds > (long)TimeSpan.MaxValue.TotalSeconds)
+            return $"{seconds / 86_400} 天";
         var t = TimeSpan.FromSeconds(seconds);
         if (t.TotalDays >= 1) return $"{(int)t.TotalDays} 天 {t.Hours} 小时";
         if (t.TotalHours >= 1) return $"{t.Hours} 小时 {t.Minutes} 分";
