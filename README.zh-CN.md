@@ -12,6 +12,14 @@ WinVM 是 Windows 上的 Hyper-V 虚拟机管理器。现有说明中的版本�
 
 *WinVM Hyper-V 管理器：虚拟机列表与详情*
 
+![新建虚拟机对话框：名称、操作系统、处理器、内存、磁盘与网络](docs/screenshots/02-new-vm.png)
+
+*新建虚拟机对话框：名称、操作系统、处理器、内存、磁盘与网络*
+
+![系统镜像库：Linux 发行版与下载操作](docs/screenshots/03-image-gallery.png)
+
+*系统镜像库：Linux 发行版与下载操作*
+
 ## 功能特性
 
 - 向导式创建 Generation 2 虚拟机（Windows 11 可启用 TPM + Secure Boot）。

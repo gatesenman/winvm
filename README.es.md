@@ -12,6 +12,14 @@ WinVM es un administrador Hyper-V para Windows. La versión **1.6.0** se indica 
 
 *Administrador WinVM Hyper-V: lista y detalles de máquinas virtuales*
 
+![Diálogo de nueva máquina virtual: nombre, sistema operativo, CPU, memoria, disco y red](docs/screenshots/02-new-vm.png)
+
+*Diálogo de nueva máquina virtual: nombre, sistema operativo, CPU, memoria, disco y red*
+
+![Biblioteca de imágenes del sistema: distribuciones de Linux y acciones de descarga](docs/screenshots/03-image-gallery.png)
+
+*Biblioteca de imágenes del sistema: distribuciones de Linux y acciones de descarga*
+
 ## Funciones
 
 - Asistente para crear máquinas virtuales de Generación 2 (TPM + Arranque seguro se pueden activar para Windows 11).
