@@ -12,6 +12,14 @@ WinVM은 Windows용 Hyper-V 관리자입니다. 기존 README는 버전 **1.6.0*
 
 *WinVM Hyper-V 관리자: 가상 머신 목록과 상세*
 
+![새 가상 머신 대화 상자: 이름, 운영 체제, CPU, 메모리, 디스크 및 네트워크](docs/screenshots/02-new-vm.png)
+
+*새 가상 머신 대화 상자: 이름, 운영 체제, CPU, 메모리, 디스크 및 네트워크*
+
+![시스템 이미지 라이브러리: Linux 배포판과 다운로드 작업](docs/screenshots/03-image-gallery.png)
+
+*시스템 이미지 라이브러리: Linux 배포판과 다운로드 작업*
+
 ## 기능
 
 - 2세대 가상 컴퓨터를 만드는 마법사(Windows 11을 위해 TPM + 보안 부팅을 켤 수 있음).
