@@ -21,7 +21,7 @@
       </StackPanel>
       <TextBlock TextWrapping="Wrap" LineHeight="20"
                  Text="面向 Windows 的 Hyper-V 虚拟机资源库，灵感来自 macOS 上的 MacVM。管理本机 Linux / Windows 虚拟机：创建、电源操作、检查点、设置、控制台。" />
-      <Grid ColumnDefinitions="90,*" RowDefinitions="Auto,Auto,Auto,Auto">
+      <Grid ColumnDefinitions="90,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto">
         <TextBlock Classes="k" Text="默认存储" />
         <SelectableTextBlock x:Name="StoreText" Grid.Column="1" Classes="v" />
         <TextBlock Grid.Row="1" Classes="k" Text="日志" />
@@ -31,7 +31,14 @@
                    Text="F5 刷新 · Ctrl+N 新建 · Ctrl+F 搜索 · Enter/双击 控制台 · F2 重命名 · Del 删除 · Ctrl+T 检查点 · Ctrl+Shift+S 启动 · F1 全部快捷键" />
         <TextBlock Grid.Row="3" Classes="k" Text="技术" />
         <TextBlock Grid.Row="3" Grid.Column="1" Classes="v" Text=".NET 8 · Avalonia 11 · Hyper-V PowerShell" />
+        <TextBlock Grid.Row="4" Classes="k" Text="版权" />
+        <TextBlock Grid.Row="4" Grid.Column="1" Classes="v" Text="Copyright © 2026 gaosichun540（ken · https://x.com/gaosichun540）" TextWrapping="Wrap" />
       </Grid>
+      <TextBlock x:Name="UpdateStatus" Classes="caption" TextWrapping="Wrap" />
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Button Content="检查更新" Click="OnCheckUpdate" />
+        <Button Content="打开 Release" Click="OnOpenRelease" />
+      </StackPanel>
     </StackPanel>
   </DockPanel>
 </Window>
